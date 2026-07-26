@@ -79,7 +79,6 @@ class SignUpViewModel extends BaseCubit<SignUpState, UiEffect> {
     emit(state.copyWith(googleSignUpResult: const Loading()));
     final OperationResult<LoginResponseEntity> result =
         await _gmailSignUpUseCase.call();
-    emit(state.copyWith(googleSignUpResult: const Initial()));
 
     switch (result) {
       case OperationSuccess<LoginResponseEntity>():
