@@ -81,8 +81,9 @@ class _LoginScreenState extends BaseStatefulWidgetState<LoginScreen>
                       ),
                       WidgetSpan(
                         child: InkWell(
-                          key: const Key(AuthWidgetsKeys
-                              .richTextSignUpButtonKey),
+                          key: const Key(
+                            AuthWidgetsKeys.richTextSignUpButtonKey,
+                          ),
                           onTap: () {
                             Navigator.pushNamed(
                               context,
