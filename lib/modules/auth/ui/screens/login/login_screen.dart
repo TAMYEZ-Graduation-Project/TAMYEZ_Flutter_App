@@ -7,6 +7,7 @@ import '../../../../../core/presentation/bases/base_stateful_widget_state.dart';
 import '../../../../../core/presentation/mixins/effects_handling_mixin.dart'
     show EffectsHandlingMixin;
 import '../../../../../core/presentation/routing/defined_routes.dart';
+import '../../constants/auth_widgets_keys.dart';
 import 'sections/auth_helper_section.dart';
 import 'sections/login_actions_section.dart';
 import 'sections/login_form.dart';
@@ -68,6 +69,7 @@ class _LoginScreenState extends BaseStatefulWidgetState<LoginScreen>
                   rememberMe: rememberMe,
                 ),
                 RichText(
+                  key: const Key(AuthWidgetsKeys.doNotHaveAccountRichTextKey),
                   textAlign: TextAlign.center,
                   text: TextSpan(
                     children: [
@@ -79,6 +81,8 @@ class _LoginScreenState extends BaseStatefulWidgetState<LoginScreen>
                       ),
                       WidgetSpan(
                         child: InkWell(
+                          key: const Key(AuthWidgetsKeys
+                              .richTextSignUpButtonKey),
                           onTap: () {
                             Navigator.pushNamed(
                               context,
