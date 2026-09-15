@@ -4,6 +4,7 @@ import '../../../../../../core/presentation/bases/base_stateless_widget.dart';
 import '../../../../../../core/presentation/widgets/custom_text_field.dart'
     show CustomTextField;
 import '../../../../../../core/validation/validators.dart' show Validators;
+import '../../../constants/auth_widgets_keys.dart';
 import '../login_screen.dart' show LoginControllers;
 
 class LoginForm extends BaseStatelessWidget {
@@ -25,11 +26,13 @@ class LoginForm extends BaseStatelessWidget {
         spacing: 16,
         children: [
           CustomTextField(
+            key: const Key(AuthWidgetsKeys.loginEmailFieldKey),
             controller: loginControllers.emailController,
             hintText: d.appLocalizations.email,
             validatingFunc: Validators.validateEmail,
           ),
           CustomTextField(
+            key: const Key(AuthWidgetsKeys.loginPasswordFieldKey),
             controller: loginControllers.passwordController,
             hintText: d.appLocalizations.password,
             isPassword: true,

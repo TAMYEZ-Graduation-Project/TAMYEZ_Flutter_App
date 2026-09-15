@@ -5,6 +5,7 @@ import '../../../../../../core/layers/theme/colors/app_colors.dart'
 import '../../../../../../core/presentation/bases/base_stateless_widget.dart';
 import '../../../../../../core/presentation/routing/defined_routes.dart'
     show DefinedRoutes;
+import '../../../constants/auth_widgets_keys.dart';
 
 class AuthHelperSection extends BaseStatelessWidget {
   final ValueNotifier<bool> rememberMe;
@@ -37,6 +38,7 @@ class AuthHelperSection extends BaseStatelessWidget {
             ),
             const Spacer(),
             TextButton(
+              key: const Key(AuthWidgetsKeys.forgetPasswordButtonKey),
               onPressed: () {
                 Navigator.pushNamed(context, DefinedRoutes.forgetPasswordRoute);
               },
@@ -51,6 +53,7 @@ class AuthHelperSection extends BaseStatelessWidget {
           ],
         ),
         TextButton(
+          key: const Key(AuthWidgetsKeys.resendVerificationEmailButtonKey),
           onPressed: () {
             Navigator.pushNamed(
               context,

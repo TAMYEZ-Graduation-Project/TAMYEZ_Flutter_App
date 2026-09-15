@@ -18,7 +18,7 @@ abstract class Validators {
   );
 
   static ValidationError? validateName(String? value) {
-    if (value == null || value.isEmpty) {
+    if (value == null || value.trim().isEmpty) {
       return ValidationError.emptyField;
     }
     if (!_nameRegex.hasMatch(value)) {
@@ -28,7 +28,7 @@ abstract class Validators {
   }
 
   static ValidationError? validateFullName(String? value) {
-    if (value == null || value.isEmpty) {
+    if (value == null || value.trim().isEmpty) {
       return ValidationError.emptyField;
     }
     if (!_fullNameRegex.hasMatch(value)) {
@@ -38,7 +38,7 @@ abstract class Validators {
   }
 
   static ValidationError? validatePassword(String? value) {
-    if (value == null || value.isEmpty) {
+    if (value == null || value.trim().isEmpty) {
       return ValidationError.emptyField;
     }
     if (!_passwordRegex.hasMatch(value)) {
@@ -51,7 +51,7 @@ abstract class Validators {
     String? value,
     String password,
   ) {
-    if (value == null || value.isEmpty) {
+    if (value == null || value.trim().isEmpty) {
       return ValidationError.emptyField;
     }
     if (value != password) {
@@ -64,7 +64,7 @@ abstract class Validators {
     String? value,
     String oldPassword,
   ) {
-    if (value == null || value.isEmpty) {
+    if (value == null || value.trim().isEmpty) {
       return ValidationError.emptyField;
     }
     if (value == oldPassword) {
@@ -74,7 +74,7 @@ abstract class Validators {
   }
 
   static ValidationError? validatePhoneNumber(String? value) {
-    if (value == null || value.isEmpty) {
+    if (value == null || value.trim().isEmpty) {
       return ValidationError.emptyField;
     }
     if (!_phoneNumberRegex.hasMatch(value)) {

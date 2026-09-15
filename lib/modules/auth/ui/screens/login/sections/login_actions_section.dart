@@ -6,6 +6,7 @@ import '../../../../../../core/presentation/bases/base_stateless_widget.dart';
 import '../../../../../../core/presentation/result/ui_result.dart' show Loading;
 import '../../../../../../core/presentation/widgets/app_loading_widget.dart'
     show AppLoadingWidget;
+import '../../../constants/auth_widgets_keys.dart';
 import '../login_screen.dart' show LoginControllers;
 import '../view_model/login_intent.dart'
     show GmailLoginIntent, SystemLoginIntent;
@@ -33,6 +34,7 @@ class LoginActionsSection extends BaseStatelessWidget {
         BlocBuilder<LoginViewModel, LoginState>(
           builder: (context, state) {
             return FilledButton(
+              key: const Key(AuthWidgetsKeys.loginButtonKey),
               onPressed:
                   state.systemLoginResult is Loading ||
                       state.googleLoginResult is Loading
@@ -64,6 +66,7 @@ class LoginActionsSection extends BaseStatelessWidget {
         BlocBuilder<LoginViewModel, LoginState>(
           builder: (context, state) {
             return OutlinedButton(
+              key: const Key(AuthWidgetsKeys.googleButtonKey),
               onPressed:
                   state.googleLoginResult is Loading ||
                       state.systemLoginResult is Loading
