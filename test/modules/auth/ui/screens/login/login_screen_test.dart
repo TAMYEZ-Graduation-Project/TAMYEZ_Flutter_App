@@ -45,20 +45,21 @@ void main() {
     effectStreamController.close();
   });
 
+  Widget loginWidget() {
+    return buildWidget(
+      home: const LoginScreen(),
+      localizationManager: widgetTestingSharedSetups.mockLocalizationManager,
+      themeManager: widgetTestingSharedSetups.mockThemeManager,
+      navigatorObserver: widgetTestingSharedSetups.mockNavigatorObserver,
+    );
+  }
+
   group('Test widgets existence in the LoginScreen', () {
     testWidgets('Test if login form and action buttons is appearing or not', (
       widgetTester,
     ) async {
       // arrange
-      await widgetTester.pumpWidget(
-        buildWidget(
-          home: const LoginScreen(),
-          localizationManager:
-              widgetTestingSharedSetups.mockLocalizationManager,
-          themeManager: widgetTestingSharedSetups.mockThemeManager,
-          navigatorObserver: widgetTestingSharedSetups.mockNavigatorObserver,
-        ),
-      );
+      await widgetTester.pumpWidget(loginWidget());
       // act
       final Finder loginFormFinder = find.byType(LoginForm);
       final Finder loginEmailFieldFinder = find.descendant(
@@ -68,6 +69,11 @@ void main() {
       final Finder loginPasswordFieldFinder = find.descendant(
         of: loginFormFinder,
         matching: find.byKey(const Key(AuthWidgetsKeys.loginPasswordFieldKey)),
+      );
+
+      final Finder visibilityButtonPasswordFieldFinder = find.descendant(
+        of: loginPasswordFieldFinder,
+        matching: find.byType(IconButton),
       );
 
       final Finder authHelperSectionFinder = find.byType(AuthHelperSection);
@@ -112,6 +118,7 @@ void main() {
       expect(loginFormFinder, findsOneWidget);
       expect(loginEmailFieldFinder, findsOneWidget);
       expect(loginPasswordFieldFinder, findsOneWidget);
+      expect(visibilityButtonPasswordFieldFinder, findsOneWidget);
       expect(authHelperSectionFinder, findsOneWidget);
       expect(rememberMeCheckboxFinder, findsOneWidget);
       expect(forgetPasswordButtonFinder, findsOneWidget);
@@ -132,5 +139,113 @@ void main() {
       );
       expect(signUpButtonFinder, findsOneWidget);
     });
+  });
+
+  group('Test text form fields validation', () {
+    testWidgets(
+      'Test if email field is empty, required validation message appears',
+      (widgetTester) async {
+        // arrange
+        await widgetTester.pumpWidget(loginWidget());
+
+        // act
+        final Finder loginFormFinder = find.byType(LoginForm);
+        final Finder loginEmailFieldFinder = find.descendant(
+          of: loginFormFinder,
+          matching: find.byKey(const Key(AuthWidgetsKeys.loginEmailFieldKey)),
+        );
+        await widgetTester.enterText(loginEmailFieldFinder, ' ');
+
+        final Finder requiredValidationMessage = find.text(
+          widgetTestingSharedSetups.appLocalizations.fieldRequired,
+        );
+        await widgetTester.pumpAndSettle();
+
+        // assert
+        expect(
+          requiredValidationMessage,
+          findsExactly(2),
+        ); // cause password field get validation message too because of autovalidateMode: AutovalidateMode.onUserInteraction
+      },
+    );
+    testWidgets(
+      'Test if email field has invalid format, invalid email validation message appears',
+      (widgetTester) async {
+        // arrange
+        await widgetTester.pumpWidget(loginWidget());
+
+        // act
+        final Finder loginFormFinder = find.byType(LoginForm);
+        final Finder loginEmailFieldFinder = find.descendant(
+          of: loginFormFinder,
+          matching: find.byKey(const Key(AuthWidgetsKeys.loginEmailFieldKey)),
+        );
+        await widgetTester.enterText(loginEmailFieldFinder, 'user1gmail.com');
+
+        final Finder requiredValidationMessage = find.text(
+          widgetTestingSharedSetups.appLocalizations.pleaseEnterValidEmail,
+        );
+        await widgetTester.pumpAndSettle();
+
+        // assert
+        expect(requiredValidationMessage, findsOneWidget);
+      },
+    );
+    testWidgets(
+      'Test if password field is empty, required validation message appears',
+      (widgetTester) async {
+        // arrange
+        await widgetTester.pumpWidget(loginWidget());
+
+        // act
+        final Finder loginFormFinder = find.byType(LoginForm);
+        final Finder loginPasswordFieldFinder = find.descendant(
+          of: loginFormFinder,
+          matching: find.byKey(
+            const Key(AuthWidgetsKeys.loginPasswordFieldKey),
+          ),
+        );
+        await widgetTester.enterText(loginPasswordFieldFinder, ' ');
+
+        final Finder requiredValidationMessage = find.text(
+          widgetTestingSharedSetups.appLocalizations.fieldRequired,
+        );
+        await widgetTester.pumpAndSettle();
+
+        // assert
+        expect(
+          requiredValidationMessage,
+          findsExactly(2),
+        ); // cause email field get validation message too because of autovalidateMode: AutovalidateMode.onUserInteraction
+      },
+    );
+    testWidgets(
+      'Test if password field has week password, invalid password validation message appears',
+      (widgetTester) async {
+        // arrange
+        await widgetTester.pumpWidget(loginWidget());
+
+        // act
+        final Finder loginFormFinder = find.byType(LoginForm);
+        final Finder loginPasswordFieldFinder = find.descendant(
+          of: loginFormFinder,
+          matching: find.byKey(
+            const Key(AuthWidgetsKeys.loginPasswordFieldKey),
+          ),
+        );
+        await widgetTester.enterText(
+          loginPasswordFieldFinder,
+          'user1gmail.com',
+        );
+
+        final Finder requiredValidationMessage = find.text(
+          widgetTestingSharedSetups.appLocalizations.invalidPassword,
+        );
+        await widgetTester.pumpAndSettle();
+
+        // assert
+        expect(requiredValidationMessage, findsOneWidget);
+      },
+    );
   });
 }
